@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gleam & Glow · Salon & Spa (INR) · Enhanced</title>
+  <!-- Font Awesome 6 & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background: #f8f9fc;
+      color: #2d3e50;
+      line-height: 1.6;
+    }
+
+    /* refreshing pastel palette with richer tones */
+    :root {
+      --primary: #b8d8d0;
+      --primary-dark: #9ab3aa;
+      --accent: #f9d5c0;
+      --accent-soft: #ffe8da;
+      --neutral-light: #fefefe;
+      --text-dark: #2d3e50;
+      --shadow: 0 15px 30px -10px rgba(0, 20, 20, 0.15);
+      --border-radius-card: 40px;
+      --border-radius-banner: 60px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* header with slight transparency */
+    header {
+      background: rgba(254, 254, 254, 0.85);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #e5a38b;
+      font-weight: 500;
+      font-size: 1rem;
+      display: block;
+      line-height: 1.2;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      padding: 8px 0;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+    }
+    nav a:hover, nav a.active {
+      border-bottom-color: var(--primary);
+      color: #1d2c3a;
+    }
+
+    /* page hero with background image */
+    .page-hero {
+      background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      padding: 50px 0 30px;
+      margin-bottom: 40px;
+      border-radius: 0 0 50px 50px;
+    }
+    .page-hero h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #1d2c3a;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+    }
+    .page-hero p {
+      font-size: 1.3rem;
+      color: #1f3a4b;
+      font-weight: 500;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #1d2c3a;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px -6px #b8d8d0aa;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 25px -10px #9ab3aa;
+    }
+    .btn-accent {
+      background: var(--accent);
+    }
+    .btn-accent:hover {
+      background: #f3c6ae;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    /* cards for services */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      padding: 28px 18px;
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .service-card:hover {
+      transform: scale(1.02) translateY(-6px);
+      background: white;
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: #dbb49b;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #c44536;
+      margin: 15px 0 10px;
+    }
+    .price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #7f9a95;
+    }
+    .book-small {
+      background: none;
+      border: 2px solid var(--primary);
+      border-radius: 40px;
+      padding: 8px 25px;
+      font-weight: 600;
+      margin-top: 15px;
+      display: inline-block;
+      transition: 0.2s;
+    }
+    .book-small:hover {
+      background: var(--primary);
+    }
+
+    /* combo & discount cards - improved edges */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .combo-card {
+      background: linear-gradient(145deg, #fff8f0, #fff);
+      padding: 30px;
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--shadow);
+      border-left: 8px solid #f7c35c;
+      border: 2px solid rgba(247, 195, 92, 0.3);
+      transition: 0.2s;
+    }
+    .combo-card:hover {
+      border-color: #f7c35c;
+    }
+    .discount-badge {
+      background: #f7c35c;
+      color: #1d2c3a;
+      padding: 8px 20px;
+      border-radius: 40px;
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(247,195,92,0.3);
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: #a0a0a0;
+      font-size: 1.4rem;
+    }
+
+    /* booking area */
+    .booking-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius-card);
+      padding: 45px;
+      box-shadow: var(--shadow);
+      margin: 40px 0;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .booking-form, .confirmation-box {
+      flex: 2;
+      min-width: 320px;
+    }
+    .booking-info {
+      flex: 1;
+      background: var(--accent-soft);
+      border-radius: var(--border-radius-card);
+      padding: 35px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid #dde7e5;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: #fbfefe;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px #b8d8d055;
+    }
+    textarea {
+      border-radius: 30px;
+    }
+
+    /* receipt page (new) */
+    .receipt-container {
+      background: white;
+      border-radius: var(--border-radius-card);
+      padding: 50px;
+      box-shadow: var(--shadow);
+      margin: 40px 0;
+      border: 2px dashed var(--primary);
+    }
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .receipt-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      font-size: 1.2rem;
+    }
+    .receipt-details p {
+      margin: 10px 0;
+    }
+    .receipt-total {
+      grid-column: span 2;
+      background: #e4f2ef;
+      padding: 25px;
+      border-radius: 30px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #c44536;
+    }
+    .receipt-footer {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* home highlight with background image - improved edges */
+    .highlight {
+      background: linear-gradient(rgba(255,248,240,0.85), rgba(255,248,240,0.85)), url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      border-radius: var(--border-radius-banner);
+      padding: 50px;
+      margin: 60px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      border: 2px solid rgba(184,216,208,0.5);
+      box-shadow: var(--shadow);
+    }
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    .stat-item {
+      text-align: center;
+      background: rgba(255,255,255,0.7);
+      padding: 15px 25px;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+    }
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #c44536;
+    }
+
+    /* discount banner on home - refined */
+    .daily-offer {
+      background: linear-gradient(145deg, #fce3d4, #ffd9c5);
+      border-radius: var(--border-radius-banner);
+      padding: 30px 40px;
+      margin: 20px 0;
+      text-align: center;
+      border: 3px solid white;
+      outline: 2px solid #f9d5c0;
+      box-shadow: var(--shadow);
+    }
+
+    /* contact page */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: 50px 0;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      padding: 40px;
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .map-placeholder {
+      background: #cddfda;
+      height: 250px;
+      border-radius: var(--border-radius-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #33574c;
+      font-weight: 600;
+      font-size: 1.4rem;
+      background-image: url('https://images.unsplash.com/photo-1577415124269-fc114f4c9dfb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 2px solid white;
+    }
+
+    /* footer */
+    footer {
+      background: #2d3e50;
+      color: #ececec;
+      padding: 40px 0;
+      margin-top: 80px;
+      border-radius: 40px 40px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    /* page visibility */
+    .page { display: none; }
+    .page.active-page { display: block; }
+    .nav-link.active { border-bottom-color: var(--primary); font-weight: 700; }
+
+    .page-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 30px 0 0;
+    }
+    .page-dot {
+      width: 14px;
+      height: 14px;
+      background: #cddad5;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .page-dot.active-dot {
+      background: #58857b;
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 700px) {
+      .header-flex { flex-direction: column; gap: 15px; }
+      nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo">
+        <h1>gleam & glow <span>salon & spa · unisex</span></h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+          <li><a href="#" data-page="services" class="nav-link">Services</a></li>
+          <li><a href="#" data-page="booking" class="nav-link">Book now</a></li>
+          <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HOME page -->
+    <div id="home" class="page active-page">
+      <div class="page-hero">
+        <h2>Welcome to your oasis</h2>
+        <p>Salon & Spa – where beauty meets calm. Unisex services, premium care.</p>
+      </div>
+      <!-- discount of the day banner with improved edges -->
+      <div class="daily-offer">
+        <span class="discount-badge" style="font-size: 2rem;">🔥 20% OFF</span>
+        <h3 style="font-size: 2.2rem; margin: 10px 0;">Today's special: Head massages & facials</h3>
+        <p style="font-size: 1.4rem;">Use code GLOW20 at checkout</p>
+      </div>
+      <div class="highlight">
+        <div class="highlight-text">
+          <h3>Fresh cuts, deep relaxation</h3>
+          <p>Experience the best of both worlds: expert hairstyling and rejuvenating spa therapies. Walk out feeling renewed.</p>
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-number">15+</div>
+              <div>experts</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">30+</div>
+              <div>services</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1000+</div>
+              <div>happy clients</div>
+            </div>
+          </div>
+        </div>
+        <img src="https://placehold.co/400x300/ffe8da/9a8c7c?text=salon+ambience&font=roboto" alt="salon vibe" style="border-radius: 60px; max-width: 100%; border: 3px solid white; box-shadow: var(--shadow);">
+      </div>
+      <div class="text-center mt-4">
+        <a href="#" data-page="booking" class="btn btn-accent nav-link" style="font-size: 1.4rem; padding: 16px 50px;">book your appointment</a>
+      </div>
+    </div>
+
+    <!-- SERVICES page (with combo offers) -->
+    <div id="services" class="page">
+      <div class="page-hero">
+        <h2>Our services & prices (₹)</h2>
+        <p>Everything for your hair, body & soul – transparent pricing.</p>
+      </div>
+      <!-- combo offers section -->
+      <div class="combo-grid">
+        <div class="combo-card">
+          <span class="discount-badge">🌸 COMBO 1</span>
+          <h3>Haircut + Beard styling</h3>
+          <p class="old-price">₹2200</p>
+          <div class="price">₹1800 <small>save ₹400</small></div>
+          <a href="#" data-page="booking" class="btn nav-link">book combo</a>
+        </div>
+        <div class="combo-card">
+          <span class="discount-badge">💆 COMBO 2</span>
+          <h3>Swedish massage + Facial</h3>
+          <p class="old-price">₹4600</p>
+          <div class="price">₹3999 <small>save ₹601</small></div>
+          <a href="#" data-page="booking" class="btn nav-link">book combo</a>
+        </div>
+        <div class="combo-card">
+          <span class="discount-badge">✨ COMBO 3</span>
+          <h3>Manicure + Pedicure + Waxing</h3>
+          <p class="old-price">₹3200</p>
+          <div class="price">₹2750 <small>save ₹450</small></div>
+          <a href="#" data-page="booking" class="btn nav-link">book combo</a>
+        </div>
+      </div>
+      <!-- individual services grid (prices in INR) -->
+      <div class="service-grid">
+        <div class="service-card">
+          <i class="fas fa-cut"></i>
+          <h3>Haircut & style</h3>
+          <p>Precision cut, blow-dry & finish</p>
+          <div class="price">₹1800 <small>+</small></div>
+          <a href="#" data-page="booking" class="book-small nav-link">book</a>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-tint"></i>
+          <h3>Color / Highlights</h3>
+          <p>Full color, balayage, or foils</p>
+          <div class="price">₹3500 <small>up</small></div>
+          <a href="#" data-page="booking" class="book-small nav-link">book</a>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-hand-sparkles"></i>
+          <h3>Manicure & Pedicure</h3>
+          <p>Spa polish & nail art</p>
+          <div class="price">₹2200 <small>combo</small></div>
+          <a href="#" data-page="booking" class="book-small nav-link">book</a>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-spa"></i>
+          <h3>Swedish massage</h3>
+          <p>60 min full-body relaxation</p>
+          <div class="price">₹3800</div>
+          <a href="#" data-page="booking" class="book-small nav-link">book</a>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-face-smile"></i>
+          <h3>Deep cleansing facial</h3>
+          <p>Extractions, mask & glow</p>
+          <div class="price">₹3000</div>
+          <a href="#" data-page="booking" class="book-small nav-link">book</a>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-feather"></i>
+          <h3>Threading & waxing</h3>
+          <p>Eyebrows, upper lip, etc.</p>
+          <div class="price">₹600 <small>+</small></div>
+          <a href="#" data-page="booking" class="book-small nav-link">book</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING page (with confirmation & payment) -->
+    <div id="booking" class="page">
+      <div class="page-hero">
+        <h2>Book your slot</h2>
+        <p>Select service, date & time – we’ll confirm instantly.</p>
+      </div>
+      <div class="booking-wrap" id="bookingWrap">
+        <!-- booking form (visible initially) -->
+        <div class="booking-form" id="bookingForm">
+          <h3 style="font-size: 2rem; margin-bottom: 20px;">📋 appointment details</h3>
+          <form id="appointmentForm">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" id="fullName" placeholder="e.g., Priya Sharma" required>
+            </div>
+            <div class="form-group">
+              <label>Mobile / WhatsApp</label>
+              <input type="tel" id="mobile" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label>Select service</label>
+              <select id="serviceSelect" required>
+                <option value="">-- choose --</option>
+                <option value="Haircut & style - ₹1800">Haircut & style – ₹1800</option>
+                <option value="Color / highlights - ₹3500">Color / highlights – ₹3500</option>
+                <option value="Manicure & pedicure - ₹2200">Manicure & pedicure – ₹2200</option>
+                <option value="Swedish massage - ₹3800">Swedish massage – ₹3800</option>
+                <option value="Deep cleansing facial - ₹3000">Deep cleansing facial – ₹3000</option>
+                <option value="Threading / waxing - ₹600+">Threading / waxing – ₹600+</option>
+                <option value="Combo 1: Haircut+Beard - ₹1800">Combo 1: Haircut+Beard – ₹1800</option>
+                <option value="Combo 2: Massage+Facial - ₹3999">Combo 2: Massage+Facial – ₹3999</option>
+                <option value="Combo 3: Mani+Pedi+Wax - ₹2750">Combo 3: Mani+Pedi+Wax – ₹2750</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred date</label>
+              <input type="date" id="bookingDate" required>
+            </div>
+            <div class="form-group">
+              <label>Preferred time</label>
+              <input type="time" id="bookingTime" required>
+            </div>
+            <div class="form-group">
+              <label>Special requests (optional)</label>
+              <textarea id="requests" rows="3" placeholder="allergies, stylist preference..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; font-size: 1.4rem; padding: 18px;">confirm booking</button>
+            <p id="formFeedback" style="margin-top: 15px; font-weight: 500;"></p>
+          </form>
+        </div>
+        <!-- confirmation & payment (hidden initially) -->
+        <div class="confirmation-box" id="confirmationBox" style="display: none;">
+          <h2 style="color: #2b7a6e;">✅ Booking confirmed!</h2>
+          <p style="font-size: 1.4rem;">Thank you <span id="confirmName"></span></p>
+          <div style="background: #e4f2ef; border-radius: 40px; padding: 30px; margin: 30px 0;">
+            <p><strong>Service:</strong> <span id="confirmService"></span></p>
+            <p><strong>Date & time:</strong> <span id="confirmDateTime"></span></p>
+            <p><strong>Amount to pay:</strong> <span id="confirmAmount" style="font-size: 2rem; color:#c44536;"></span></p>
+          </div>
+          <h3>Choose payment method</h3>
+          <div class="payment-options">
+            <div class="payment-card"><i class="fab fa-cc-visa"></i> Credit Card</div>
+            <div class="payment-card"><i class="fab fa-google-pay"></i> Google Pay</div>
+            <div class="payment-card"><i class="fab fa-paypal"></i> PayPal</div>
+            <div class="payment-card"><i class="fas fa-mobile-alt"></i> UPI</div>
+          </div>
+          <button class="btn" id="payNowBtn" style="width: 100%;">Proceed to payment</button>
+          <button class="btn btn-outline" id="editBookingBtn" style="margin-top: 15px;">← Edit booking</button>
+        </div>
+        <!-- sidebar (same as before) -->
+        <div class="booking-info">
+          <h3>✨ why book with us</h3>
+          <ul style="list-style: none;">
+            <li><i class="fas fa-clock"></i> 24h cancellation free</li>
+            <li><i class="fas fa-wifi"></i> free spa WiFi</li>
+            <li><i class="fas fa-mug-hot"></i> herbal tea on arrival</li>
+            <li><i class="fas fa-calendar-check"></i> instant confirmation</li>
+          </ul>
+          <div style="margin-top: 40px; background: white; border-radius: 30px; padding: 20px;">
+            <p><strong>📍 221B serenity lane</strong><br>open daily 9am – 8pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIPT page (new, hidden initially) -->
+    <div id="receipt" class="page">
+      <div class="receipt-container">
+        <div class="receipt-header">
+          <i class="fas fa-check-circle" style="font-size: 5rem; color: #2b7a6e;"></i>
+          <h1 style="font-size: 3rem;">Payment Successful!</h1>
+          <p style="font-size: 1.4rem;">Your appointment is confirmed</p>
+        </div>
+        <div class="receipt-details" id="receiptDetails">
+          <!-- filled by JS -->
+        </div>
+        <div class="receipt-footer">
+          <button class="btn btn-accent" id="homeFromReceipt">← Back to Home</button>
+          <button class="btn" id="printReceipt"><i class="fas fa-print"></i> Print Receipt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT page -->
+    <div id="contact" class="page">
+      <div class="page-hero" style="background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <h2>Get in touch</h2>
+        <p>We’re here to help – visit or message us.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <i class="fas fa-map-pin"></i>
+          <h3>visit us</h3>
+          <p style="font-size: 1.4rem;">221B Serenity Lane<br>Beverly Hills, CA 90210</p>
+          <div class="map-placeholder mt-4">
+            <i class="fas fa-map" style="margin-right: 15px;"></i> interactive map
+          </div>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-phone-alt"></i>
+          <h3>call / text</h3>
+          <p style="font-size: 1.8rem; font-weight: 600;">+91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> hello@gleamglow.in</p>
+          <div style="margin-top: 30px;">
+            <p><i class="fab fa-instagram"></i> @gleamglow.salon</p>
+            <p><i class="fab fa-facebook"></i> gleam&glow salon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- page indicator dots (excluding receipt) -->
+    <div class="page-indicator">
+      <span class="page-dot active-dot" data-page="home"></span>
+      <span class="page-dot" data-page="services"></span>
+      <span class="page-dot" data-page="booking"></span>
+      <span class="page-dot" data-page="contact"></span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><h4>Gleam & Glow</h4><p>salon & spa since 2020</p></div>
+      <div><h4>explore</h4><p>home · services · book · contact</p></div>
+      <div><h4>follow us</h4><i class="fab fa-instagram fa-xl"></i>  <i class="fab fa-facebook fa-xl"></i></div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- page navigation ----------
+      const pages = {
+        home: document.getElementById('home'),
+        services: document.getElementById('services'),
+        booking: document.getElementById('booking'),
+        contact: document.getElementById('contact'),
+        receipt: document.getElementById('receipt')  // new page
+      };
+      const navLinks = document.querySelectorAll('.nav-link');
+      const dots = document.querySelectorAll('.page-dot');
+
+      function showPage(pageId) {
+        // Hide all pages
+        Object.values(pages).forEach(p => p.classList.remove('active-page'));
+        // Show selected if exists
+        if (pages[pageId]) pages[pageId].classList.add('active-page');
+        
+        // Update nav links (excluding receipt from nav)
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.dataset.page === pageId) link.classList.add('active');
+        });
+        
+        // Update dots (only for pages that have dots)
+        dots.forEach(dot => {
+          dot.classList.remove('active-dot');
+          if (dot.dataset.page === pageId) dot.classList.add('active-dot');
+        });
+        
+        // If we show receipt, we might want to hide dots? keep as is, but dots don't include receipt
+        window.location.hash = pageId;
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPage(link.dataset.page);
+        });
+      });
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          showPage(dot.dataset.page);
+        });
+      });
+
+      const hash = window.location.hash.substring(1);
+      if (hash && pages[hash]) showPage(hash);
+      else showPage('home');
+
+      // ---------- booking flow: form -> confirmation -> receipt ----------
+      const bookingForm = document.getElementById('appointmentForm');
+      const formDiv = document.getElementById('bookingForm');
+      const confirmDiv = document.getElementById('confirmationBox');
+      const editBtn = document.getElementById('editBookingBtn');
+      const payBtn = document.getElementById('payNowBtn');
+
+      // confirmation fields
+      const confirmName = document.getElementById('confirmName');
+      const confirmService = document.getElementById('confirmService');
+      const confirmDateTime = document.getElementById('confirmDateTime');
+      const confirmAmount = document.getElementById('confirmAmount');
+
+      // receipt container
+      const receiptDetails = document.getElementById('receiptDetails');
+      const homeFromReceipt = document.getElementById('homeFromReceipt');
+      const printBtn = document.getElementById('printReceipt');
+
+      let lastBooking = {}; // store for receipt
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // collect values
+        const name = document.getElementById('fullName').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const service = document.getElementById('serviceSelect').value;
+        const date = document.getElementById('bookingDate').value;
+        const time = document.getElementById('bookingTime').value;
+        const requests = document.getElementById('requests').value;
+        if (!name || !service || !date || !time) {
+          document.getElementById('formFeedback').innerHTML = '❌ Please fill all required fields.';
+          return;
+        }
+        // extract price from service string
+        const priceMatch = service.match(/₹(\d+)/);
+        const amount = priceMatch ? '₹' + priceMatch[1] : '₹0';
+
+        // store last booking
+        lastBooking = { name, mobile, service, date, time, requests, amount };
+
+        // set confirmation details
+        confirmName.innerText = name;
+        confirmService.innerText = service;
+        confirmDateTime.innerText = `${date} at ${time}`;
+        confirmAmount.innerText = amount;
+
+        // hide form, show confirmation
+        formDiv.style.display = 'none';
+        confirmDiv.style.display = 'block';
+      });
+
+      editBtn.addEventListener('click', () => {
+        confirmDiv.style.display = 'none';
+        formDiv.style.display = 'block';
+      });
+
+      payBtn.addEventListener('click', () => {
+        // populate receipt page
+        const d = lastBooking;
+        const transactionId = 'TXN' + Math.floor(Math.random() * 1000000);
+        receiptDetails.innerHTML = `
+          <div><p><strong>Name:</strong> ${d.name}</p>
+          <p><strong>Mobile:</strong> ${d.mobile}</p>
+          <p><strong>Service:</strong> ${d.service}</p></div>
+          <div><p><strong>Date:</strong> ${d.date}</p>
+          <p><strong>Time:</strong> ${d.time}</p>
+          <p><strong>Requests:</strong> ${d.requests || 'none'}</p></div>
+          <div class="receipt-total">
+            Total Paid: ${d.amount}<br>
+            <span style="font-size:1rem;">Transaction ID: ${transactionId}</span>
+          </div>
+        `;
+        // show receipt page, hide booking page completely
+        showPage('receipt');
+        // optionally reset booking form and hide confirmation
+        bookingForm.reset();
+        confirmDiv.style.display = 'none';
+        formDiv.style.display = 'block';
+      });
+
+      homeFromReceipt.addEventListener('click', () => {
+        showPage('home');
+      });
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    })();
+  </script>
+  <style>
+    /* extra polish for payment cards */
+    .payment-options {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+    .payment-card {
+      flex: 1 0 120px;
+      background: #f0f7f5;
+      border-radius: 30px;
+      padding: 20px 10px;
+      text-align: center;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .payment-card i {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 10px;
+      color: #58857b;
+    }
+    .payment-card:hover {
+      border-color: var(--primary);
+      background: white;
+      transform: translateY(-3px);
+    }
+    /* print styles */
+    @media print {
+      header, footer, .page-indicator, .receipt-footer { display: none; }
+      .receipt-container { border: none; box-shadow: none; }
+    }
+  </style>
+</body>
+</html>
